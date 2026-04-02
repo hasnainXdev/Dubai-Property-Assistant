@@ -23,7 +23,7 @@ async def handle_telegram_message(update: Update, context) -> None:
     print(f"[Telegram] Message: {message_text}")
 
     # Call agent and send response
+    await context.bot.send_chat_action(chat_id=chat_id, action="typing")
     response = await run_agent(message_text)
     print(f"[Agent] Response: {response}")
-
-    await context.bot.send_message(chat_id=chat_id, text=response)
+    await context.bot.send_message(chat_id=chat_id, text=response, parse_mode="HTML")
