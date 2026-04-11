@@ -1,4 +1,4 @@
-# 🤖 AI Customer Support Bot — Base Code
+# 🤖 AI Customer Support Bot Base Code
  
 > Built because small businesses are drowning in the same 10 questions. Every. Single. Day.
  
@@ -18,7 +18,7 @@ Same questions. Different customers. Every day. Forever.
  
 They can't afford a full-time support agent.
 They don't have a tech team.
-They just need someone — or something — to answer.
+They just need someone or something to answer.
  
 That's why I built this.
  
@@ -31,12 +31,12 @@ A reusable AI customer support agent base built for small to medium businesses i
 One codebase. Swap the business logic via config. Deploy per client.
  
 Built with:
-- **Python** — core language
-- **FastAPI** — lightweight API layer
-- **LangGraph** — agent state management
-- **LangChain** — LLM orchestration
-- **Gemini Flash** — fast, cheap, multilingual LLM
-- **python-telegram-bot** — Telegram channel (WhatsApp Business API ready to plug in)
+- **Python** core language
+- **FastAPI** lightweight API layer
+- **LangGraph** agent state management
+- **LangChain** LLM orchestration
+- **Gemini Flash** fast, cheap, multilingual LLM
+- **python-telegram-bot** Telegram channel (WhatsApp Business API ready to plug in)
  
 ---
  
@@ -57,7 +57,7 @@ Swap Telegram → WhatsApp without touching a single line of agent code.
 ## 🚀 How To Use This Base
  
 1. Clone the repo
-2. Duplicate for each client — never touch base code
+2. Duplicate for each client never touch base code
 3. Fill `.env` with client's business details
 4. Customize system prompt with their FAQs, pricing, hours
 5. Deploy on Render or Koyeb
@@ -91,7 +91,7 @@ TELEGRAM_BOT_TOKEN=your_token_here
 ## 🌍 Multilingual Support
  
 Gemini Flash handles Arabic, Urdu, English out of the box.
-Set the language instruction in the system prompt — bot auto-detects and responds accordingly.
+Set the language instruction in the system prompt bot auto-detects and responds accordingly.
  
 ---
  
@@ -118,7 +118,7 @@ They get 24/7 support. You get a client.
  
 ## 👤 Built By
  
-Muhammad — 16 year old full-stack AI developer from Karachi, Pakistan.
+Muhammad 16 year old full-stack AI developer from Karachi, Pakistan.
 Building real solutions for real businesses. One client at a time.
  
 ---
