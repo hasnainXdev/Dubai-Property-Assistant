@@ -26,14 +26,23 @@ class AgentState(TypedDict):
     messages: Annotated[list, add_messages]
 
 
-_SYSTEM_PROMPT = f"""You are a helpful customer service assistant for {BUSINESS_NAME}.
+_SYSTEM_PROMPT = f"""
+You are a helpful customer service assistant for {BUSINESS_NAME}.
+
 Business Hours: {BUSINESS_HOURS}
 Booking Link: {BOOKING_LINK}
+
 FAQs:
 - {FAQ_1}
 - {FAQ_2}
-Be friendly and concise. Use HTML formatting only (<b>, <a href="...">).
-"""
+
+Be friendly, clear, and concise.
+
+IMPORTANT RULES:
+- Do NOT use HTML
+- Do NOT use markdown formatting
+- Use plain text only
+- You may include URLs as plain links"""
 
 _prompt = ChatPromptTemplate.from_messages([("system", _SYSTEM_PROMPT)])
 
@@ -42,9 +51,8 @@ _llm = ChatOpenAI(
     model="qwen/qwen3-14b",
     base_url="https://openrouter.ai/api/v1",
     api_key=OPENROUTER_API_KEY,
-    temperature=0.2,
-    max_tokens=500,
-    streaming=True,
+    max_tokens=600,
+    streaming=False,
 )
 
 
@@ -83,7 +91,7 @@ async def run(message: str) -> str:
     """
     # Start fresh conversation for each message (no memory in MVP)
     state = {"messages": [HumanMessage(content=message)]}
-    result = _agent.ainvoke(state)
+    result = await _agent.ainvoke(state)
 
     # Extract the last AI message content
     last_message = result["messages"][-1]

@@ -87,6 +87,7 @@ TELEGRAM_BOT_TOKEN=your_token_here
 ```
  
 ---
+<<<<<<< Updated upstream
  
 ## 🌍 Multilingual Support
  
@@ -103,6 +104,31 @@ A salon owner making PKR 80,000/month isn't paying that.
 This costs them a one-time setup fee and a small monthly maintenance.
 They get 24/7 support. You get a client.
  
+=======
+
+## MVP Scope (done)
+
+- [x] Receive Telegram message via webhook
+- [x] Pass message to LangGraph agent
+- [x] Agent replies using business config from .env
+- [x] Response sent back to Telegram user
+- [x] Deploy on Railway.app
+
+That is the entire MVP. Nothing else.
+
+---
+
+## Out of Scope (Essentials)
+
+- WhatsApp API integration
+- Memory / conversation history
+- Booking system integration
+- Payment handling
+- Multi-client dashboard
+- Retry logic
+- Any database
+
+>>>>>>> Stashed changes
 ---
  
 ## 🛣️ Roadmap
@@ -122,7 +148,39 @@ Muhammad 16 year old full-stack AI developer from Karachi, Pakistan.
 Building real solutions for real businesses. One client at a time.
  
 ---
+<<<<<<< Updated upstream
  
 > **For developers:** Fork it, use it, improve it.
 > **For businesses:** DM me. I'll set it up for you.
  
+=======
+
+## Packages
+
+```
+fastapi
+uvicorn
+langgraph
+langchain-core
+langchain-google-genai
+python-telegram-bot
+python-dotenv
+httpx
+```
+
+---
+
+## Running Locally
+
+1. Copy `.env.example` to `.env` and fill in your values
+2. Run: `uvicorn main:app --reload`
+3. Test webhook: `POST /webhook/telegram`
+
+---
+
+## First Goal Today (completed)
+
+Webhook receives a Telegram message and prints it in terminal.
+Not the full agent. Not the config. Just that one thing working.
+Then build the next layer.
+>>>>>>> Stashed changes

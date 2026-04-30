@@ -3,6 +3,7 @@ from telegram.ext import Application
 
 from config import TELEGRAM_BOT_TOKEN
 from agent.agent import run as run_agent
+from formatters.telegram import TelegramFormatter
 
 
 def create_telegram_application() -> Application:
@@ -26,4 +27,5 @@ async def handle_telegram_message(update: Update, context) -> None:
     await context.bot.send_chat_action(chat_id=chat_id, action="typing")
     response = await run_agent(message_text)
     print(f"[Agent] Response: {response}")
-    await context.bot.send_message(chat_id=chat_id, text=response, parse_mode="HTML")
+    formatted = TelegramFormatter().format(response)
+    await context.bot.send_message(chat_id=chat_id, text=formatted, parse_mode="HTML")
