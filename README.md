@@ -1,138 +1,169 @@
-# 🤖 AI Customer Support Bot Base Code
- 
-> Built because small businesses are drowning in the same 10 questions. Every. Single. Day.
- 
+# 🤖 AI Customer Support Bot Base
+
+A reusable AI support bot starter built for small businesses that repeatedly answer the same customer questions every day.
+
+Built with Python, FastAPI, LangGraph, Gemini Flash, Telegram, and WhatsApp.
+
 ---
- 
-## 😤 The Pain
- 
-A salon owner in Karachi gets 80 WhatsApp messages daily.
-A real estate agent in Lahore misses leads at 2am because he's asleep.
-A clinic receptionist spends 4 hours a day copy-pasting the same answers.
- 
-**"What are your hours?"**
-**"How much does it cost?"**
-**"Do you have availability tomorrow?"**
- 
-Same questions. Different customers. Every day. Forever.
- 
-They can't afford a full-time support agent.
-They don't have a tech team.
-They just need someone or something to answer.
- 
-That's why I built this.
- 
+
+# 😤 The Problem
+
+Small businesses spend hours answering repetitive messages every day.
+
+- "What are your hours?"
+- "How much does it cost?"
+- "Do you have availability tomorrow?"
+- "Where are you located?"
+
+A salon owner, clinic receptionist, or real estate agent may answer the same questions dozens of times daily.
+
+Most small businesses:
+
+- cannot afford a dedicated support team
+- do not have technical staff
+- still need fast responses for customers and leads
+
+This project is an attempt to simplify that workflow using a lightweight AI support agent.
+
 ---
- 
-## 🧠 What This Is
- 
-A reusable AI customer support agent base built for small to medium businesses in Pakistan (and anywhere else).
- 
-One codebase. Swap the business logic via config. Deploy per client.
- 
-Built with:
-- **Python** core language
-- **FastAPI** lightweight API layer
-- **LangGraph** agent state management
-- **LangChain** LLM orchestration
-- **Gemini Flash** fast, cheap, multilingual LLM
-- **python-telegram-bot** Telegram channel (WhatsApp Business API ready to plug in)
- 
+
+# 🧠 What This Project Is
+
+This is a reusable AI customer support bot base.
+
+The goal is simple:
+
+- receive customer messages
+- pass them to an AI agent
+- answer using business-specific configuration
+- keep the architecture reusable per client
+
+## Supported Channels
+
+- Telegram
+- WhatsApp Business API
+
 ---
- 
-## ⚙️ Architecture
- 
+
+# ⚙️ Stack
+
+- Python
+- FastAPI
+- LangGraph
+- LangChain
+- Gemini Flash
+- python-telegram-bot
+
+---
+
+# 🏗️ Project Structure
+
+```txt
+channels/      → Telegram + WhatsApp integrations
+agent/         → LangGraph agent logic
+config/        → Business configuration (.env)
+prompts/       → System prompts
 ```
-channels/          → Telegram, WhatsApp (swappable, plug in either)
-agent/             → LangGraph agent logic (business-agnostic)
-config/            → .env per client (name, hours, FAQs, booking link)
-prompts/           → System prompt templates
-```
- 
-**Key design decision:** Channel layer is completely separate from agent logic.
-Swap Telegram → WhatsApp without touching a single line of agent code.
- 
+
+## Architecture Decision
+
+The messaging channel is separated from the agent logic.
+
+This allows swapping:
+
+- Telegram
+- WhatsApp
+- Web chat
+
+without rewriting the core agent behavior.
+
 ---
- 
-## 🚀 How To Use This Base
- 
-1. Clone the repo
-2. Duplicate for each client never touch base code
-3. Fill `.env` with client's business details
-4. Customize system prompt with their FAQs, pricing, hours
-5. Deploy on Render or Koyeb
-6. Done
- 
-```bash
-git clone https://github.com/yourusername/ai-support-bot-base
-cd ai-support-bot-base
-cp .env.example .env
-# Fill in your client's details
-pip install -r requirements.txt
-python main.py
-```
- 
+
+# 🚀 MVP Scope
+
+Current MVP includes:
+
+- [x] Telegram webhook support
+- [x] WhatsApp webhook support
+- [x] Message handling with FastAPI
+- [x] LangGraph agent response flow
+- [x] Business configuration through `.env`
+- [x] AI replies using Gemini Flash
+- [x] Railway deployment
+
+That is the complete MVP for now.
+
 ---
- 
-## 🔧 .env Config
- 
+
+# ❌ Out of Scope (Current Version)
+
+Not implemented yet:
+
+- Conversation memory
+- Database
+- Booking integrations
+- Human handoff
+- Analytics dashboard
+- Multi-client management
+- Retry/failure handling
+- Authentication layer
+
+---
+
+# 🔧 Environment Variables
+
 ```env
 BUSINESS_NAME=Your Business Name
 BUSINESS_HOURS=9am - 6pm PKT
 BOOKING_LINK=https://yourbusiness.com/book
+
 FAQ_1=What services do you offer?
 FAQ_2=What are your prices?
+
 GEMINI_API_KEY=your_key_here
 TELEGRAM_BOT_TOKEN=your_token_here
 ```
- 
----
-
-## MVP Scope (done)
-
-- [x] Receive Telegram message via webhook
-- [x] Pass message to LangGraph agent
-- [x] Agent replies using business config from .env
-- [x] Response sent back to Telegram user
-- [x] Deploy on Railway.app
-
-That is the entire MVP. Nothing else.
 
 ---
 
-## Out of Scope (Essentials)
+# 🛠️ Running Locally
 
-- WhatsApp API integration
-- Memory / conversation history
-- Booking system integration
-- Payment handling
-- Multi-client dashboard
-- Retry logic
-- Any database
+```bash
+git clone https://github.com/yourusername/ai-support-bot-base
 
----
- 
-## 🛣️ Roadmap
- 
-- [x] Telegram channel
-- [ ] WhatsApp Business API integration
-- [ ] Conversation memory across sessions
-- [ ] Fallback escalation to human agent
-- [ ] Web widget channel
-- [ ] Admin dashboard per client
- 
----
- 
-## 👤 Built By
- 
-Muhammad 16 year old full-stack AI developer from Karachi, Pakistan.
-Building real solutions for real businesses. One client at a time.
- 
----
+cd ai-support-bot-base
 
-## Packages
+cp .env.example .env
 
+pip install -r requirements.txt
+
+uvicorn main:app --reload
 ```
+
+## Test Webhook
+
+```txt
+POST /webhook/telegram
+POST /webhook/whatsapp
+```
+
+---
+
+# 🛣️ Roadmap
+
+- [x] Telegram support
+- [x] WhatsApp Business API
+- [ ] Conversation memory
+- [ ] Human escalation flow
+- [ ] Web widget support
+- [ ] Admin dashboard
+- [ ] Multi-client architecture
+
+---
+
+# 📦 Packages
+
+```txt
 fastapi
 uvicorn
 langgraph
@@ -145,16 +176,29 @@ httpx
 
 ---
 
-## Running Locally
+# 🎯 First Milestone
 
-1. Copy `.env.example` to `.env` and fill in your values
-2. Run: `uvicorn main:app --reload`
-3. Test webhook: `POST /webhook/telegram`
+First successful goal:
+
+- receive Telegram webhook
+- print incoming message in terminal
+
+Not the full AI system.
+
+Just one working layer at a time.
 
 ---
 
-## First Goal Today (completed)
+# 👤 Built By
 
-Webhook receives a Telegram message and prints it in terminal.
-Not the full agent. Not the config. Just that one thing working.
-Then build the next layer.
+Muhammad Hasnain  
+16-year-old full-stack developer from Karachi, Pakistan.
+
+Currently learning and building in:
+
+- AI agents
+- backend systems
+- automation tools
+- SaaS products
+
+One project at a time.
