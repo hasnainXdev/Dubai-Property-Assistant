@@ -87,24 +87,6 @@ TELEGRAM_BOT_TOKEN=your_token_here
 ```
  
 ---
-<<<<<<< Updated upstream
- 
-## 🌍 Multilingual Support
- 
-Gemini Flash handles Arabic, Urdu, English out of the box.
-Set the language instruction in the system prompt bot auto-detects and responds accordingly.
- 
----
- 
-## 📦 Why Not Just Use Dialogflow / Intercom / Tidio?
- 
-Because those tools cost $50-$200/month per business.
-A salon owner making PKR 80,000/month isn't paying that.
- 
-This costs them a one-time setup fee and a small monthly maintenance.
-They get 24/7 support. You get a client.
- 
-=======
 
 ## MVP Scope (done)
 
@@ -128,7 +110,6 @@ That is the entire MVP. Nothing else.
 - Retry logic
 - Any database
 
->>>>>>> Stashed changes
 ---
  
 ## 🛣️ Roadmap
@@ -148,12 +129,6 @@ Muhammad 16 year old full-stack AI developer from Karachi, Pakistan.
 Building real solutions for real businesses. One client at a time.
  
 ---
-<<<<<<< Updated upstream
- 
-> **For developers:** Fork it, use it, improve it.
-> **For businesses:** DM me. I'll set it up for you.
- 
-=======
 
 ## Packages
 
@@ -183,4 +158,3 @@ httpx
 Webhook receives a Telegram message and prints it in terminal.
 Not the full agent. Not the config. Just that one thing working.
 Then build the next layer.
->>>>>>> Stashed changes
