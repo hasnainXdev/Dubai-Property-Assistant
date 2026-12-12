@@ -19,18 +19,9 @@ in that booking.
 
 # Demo of Dubai Property Assistant
 
-<p align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <video src="./demo/demo-ws-estate-agent.mp4" controls width="960">
-          <a href="./demo/demo-ws-estate-agent.mp4">Watch the demo video</a>
-        </video>
-      </td>
-    </tr>
-  </table>
-</p>
+https://github.com/user-attachments/assets/b552ada5-23b3-4ed4-9eeb-e63a4e7b8439
 
+[Watch on YouTube](https://youtu.be/y59FFaf4f04)
 
 ## Architecture
 
